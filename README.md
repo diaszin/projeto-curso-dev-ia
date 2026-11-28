@@ -1,2 +1,3 @@
 # projeto-curso-dev-ia
-Projeto prático do curso.dev/ia do Filipe Deschamps
+
+## Gênio Quiz com fatos de futebol e pagode

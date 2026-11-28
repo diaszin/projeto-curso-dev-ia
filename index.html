@@ -46,7 +46,7 @@
         <path d="M45 70C60 50 75 80 90 58"/><path d="M100 40C115 30 125 55 140 42"/>
         <path d="M70 98C90 85 105 108 125 92"/><path d="M150 70C165 55 175 80 188 66"/><path d="M110 70C118 62 124 72 132 66"/>
       </g></svg>
-    <p>R&amp;B, Futebol, eFootball Mobile e Ditados Populares.</p>
+    <p>Fatos de Futebol e Pagode.</p>
     <p class="small">⚠️ Errou uma? Volta pro início. E fica de olho: tem pegadinha!</p>
     <button class="main" id="go">Começar</button>
   </section>
@@ -71,7 +71,7 @@
 
   <section id="win" class="center hidden">
     <div class="msg">🏆</div>
-    <div class="msg">Andrei você é barril !</div>
+    <div class="msg">Parabéns Marcos Bairro Nobre! Você é barril</div>
     <p class="small" id="winTxt"></p>
     <button class="main" id="again">Jogar de novo</button>
   </section>
@@ -80,32 +80,30 @@
 <script>
 // a = índice da resposta certa (antes de embaralhar). trick = pegadinha (só para organização).
 const QUESTIONS = [
-  {c:"R&B", q:"Quem é a cantora de 'No Scrubs'?", o:["TLC","Destiny's Child","En Vogue","SWV"], a:0},
-  {c:"Futebol", q:"Quantos jogadores de LINHA um time tem em campo (sem contar o goleiro)?", o:["11","10","9","12"], a:1, trick:true},
-  {c:"Ditados", q:"Em casa de ferreiro, o espeto é de...", o:["Ferro","Aço","Pau","Madeira nobre"], a:2, trick:true},
-  {c:"eFootball", q:"Qual empresa desenvolve o eFootball?", o:["EA Sports","Konami","Ubisoft","Sega"], a:1},
-  {c:"R&B", q:"Quem lançou o álbum 'Blonde' (2016)?", o:["The Weeknd","Frank Ocean","Usher","Brent Faiyaz"], a:1},
-  {c:"Futebol", q:"No 7x1 da Alemanha na Copa de 2014, quantos gols o Brasil fez?", o:["0","1","2","7"], a:1, trick:true},
-  {c:"Ditados", q:"Cão que ladra...", o:["Não morde","Morde forte","Foge","Dorme"], a:0},
-  {c:"eFootball", q:"Antes de se chamar eFootball, a série era conhecida como...", o:["FIFA","Winning Eleven apenas","PES (Pro Evolution Soccer)","FIFA Street"], a:2},
-  {c:"R&B", q:"Qual é o nome real do cantor The Weeknd?", o:["Abel Tesfaye","Aubrey Graham","Jeremih Felton","Bryson Tiller"], a:0},
-  {c:"Futebol", q:"Quem é o maior artilheiro da história das Copas do Mundo?", o:["Pelé","Ronaldo Fenômeno","Miroslav Klose","Messi"], a:2, trick:true},
-  {c:"Ditados", q:"Água mole em pedra dura, tanto bate até que...", o:["Quebra","Fura","Cansa","Molha"], a:1},
-  {c:"eFootball", q:"O eFootball Mobile é um jogo...", o:["Pago, R$ 200","Só por assinatura","Gratuito para jogar (free-to-play)","Só para consoles"], a:2, trick:true},
-  {c:"R&B", q:"Em 'Umbrella', a Rihanna divide a música com qual rapper?", o:["Drake","Kanye West","Jay-Z","Eminem"], a:2},
   {c:"Futebol", q:"Quem ganhou a Copa do Mundo de 2022?", o:["França","Brasil","Croácia","Argentina"], a:3},
-  {c:"eFootball", q:"No eFootball Mobile, qual modo permite montar seu time com jogadores de vários clubes?", o:["Dream Team","Master League apenas","Copa dos Sonhos","Liga FIFA"], a:0},
-  {c:"Ditados", q:"Quem ri por último...", o:["Ri melhor","Ri sozinho","Não ri","Chora depois"], a:0, trick:true},
-  {c:"Bíblia", q:"Quem construiu a arca para sobreviver ao dilúvio?", o:["Moisés","Noé","Abraão","Davi"], a:1},
-  {c:"Bíblia", q:"Quantos animais de cada espécie Moisés levou na arca?", o:["2","1","7","Nenhum"], a:3, trick:true},
-  {c:"Bíblia", q:"Quem derrotou o gigante Golias?", o:["Sansão","Saul","Davi","Josué"], a:2},
-  {c:"Bíblia", q:"Quantos dias Deus levou para criar o mundo, sem contar o descanso?", o:["7","6","5","10"], a:1, trick:true},
-  {c:"Bíblia", q:"Quem foi engolido por um grande peixe?", o:["Jonas","Elias","Pedro","Ló"], a:0},
-  {c:"Bíblia", q:"Quantos apóstolos Jesus escolheu?", o:["10","7","12","40"], a:2},
-  {c:"Bíblia", q:"Qual é o primeiro livro da Bíblia?", o:["Êxodo","Gênesis","Salmos","Mateus"], a:1},
-  {c:"Bíblia", q:"Quem traiu Jesus por 30 moedas de prata?", o:["Pedro","Tomé","Judas Iscariotes","João"], a:2},
-  {c:"Bíblia", q:"Qual o nome do primeiro homem, segundo a Bíblia?", o:["Adão","Caim","Abel","Sete"], a:0},
-  {c:"Bíblia", q:"Quem recebeu os Dez Mandamentos no monte Sinai?", o:["Moisés","Abraão","Elias","Paulo"], a:0},
+  {c:"Pagode", q:"De qual gênero musical nasceu o pagode?", o:["Samba","Forró","Axé","Funk"], a:0},
+  {c:"Futebol", q:"Quantos jogadores de LINHA um time tem em campo (sem contar o goleiro)?", o:["11","10","9","12"], a:1, trick:true},
+  {c:"Pagode", q:"Qual grupo canta 'Tá Vendo Aquela Lua'?", o:["Raça Negra","Exaltasamba","Revelação","Só Pra Contrariar"], a:1},
+  {c:"Futebol", q:"Quantas Copas do Mundo o Brasil já ganhou?", o:["4","5","6","3"], a:1},
+  {c:"Pagode", q:"Qual grupo canta 'Deixa Acontecer'?", o:["Revelação","Soweto","Molejo","Art Popular"], a:0},
+  {c:"Futebol", q:"No 7x1 da Alemanha na Copa de 2014, quantos gols o Brasil fez?", o:["0","1","2","7"], a:1, trick:true},
+  {c:"Pagode", q:"Qual cantor ficou famoso com 'Deixa a Vida Me Levar'?", o:["Zeca Pagodinho","Alexandre Pires","Belo","Thiaguinho"], a:0},
+  {c:"Futebol", q:"Quem é o maior artilheiro da história das Copas do Mundo?", o:["Pelé","Ronaldo Fenômeno","Miroslav Klose","Messi"], a:2, trick:true},
+  {c:"Pagode", q:"Quantas cordas tem um cavaquinho?", o:["6","4","5","7"], a:1, trick:true},
+  {c:"Futebol", q:"Quantas Copas do Mundo o Pelé ganhou como jogador?", o:["3","2","4","5"], a:0},
+  {c:"Pagode", q:"Qual cantor foi vocalista do Só Pra Contrariar antes de seguir carreira solo?", o:["Péricles","Alexandre Pires","Luiz Carlos","Belo"], a:1},
+  {c:"Futebol", q:"Quem foi o campeão da Libertadores de 2019, em final contra o River Plate?", o:["Palmeiras","Santos","Flamengo","Grêmio"], a:2},
+  {c:"Pagode", q:"Qual cantor foi vocalista do Soweto?", o:["Belo","Thiaguinho","Zeca Pagodinho","Netinho"], a:0},
+  {c:"Futebol", q:"Em que cidade fica o estádio do Maracanã?", o:["São Paulo","Rio de Janeiro","Belo Horizonte","Salvador"], a:1},
+  {c:"Pagode", q:"Qual cantor saiu do Exaltasamba para seguir carreira solo?", o:["Thiaguinho","Dilsinho","Mumuzinho","Ferrugem"], a:0, trick:true},
+  {c:"Futebol", q:"Quem é o único país que jogou TODAS as Copas do Mundo?", o:["Alemanha","Argentina","Itália","Brasil"], a:3},
+  {c:"Pagode", q:"Qual cantor é a voz do Raça Negra?", o:["Péricles","Luiz Carlos","Belo","Alexandre Pires"], a:1},
+  {c:"Futebol", q:"Como o Brasil venceu a final da Copa de 1994 contra a Itália?", o:["Gol de ouro","Nos pênaltis","Placar de 3x0","Placar de 1x0"], a:1},
+  {c:"Pagode", q:"Qual grupo nasceu no bloco Cacique de Ramos, no Rio de Janeiro?", o:["Fundo de Quintal","Molejo","Pixote","Os Travessos"], a:0},
+  {c:"Futebol", q:"Quantos gols o Ronaldo Fenômeno fez em Copas do Mundo?", o:["12","15","18","10"], a:1},
+  {c:"Pagode", q:"Qual cantor é famoso pela música 'Identidade'?", o:["Jorge Aragão","Zeca Pagodinho","Arlindo Cruz","Netinho"], a:0},
+  {c:"Futebol", q:"Quantas vezes Lionel Messi ganhou a Bola de Ouro até 2023?", o:["7","8","6","9"], a:1},
+  {c:"Pagode", q:"Qual instrumento o Almir Guineto popularizou no pagode?", o:["Violão","Banjo","Sanfona","Flauta"], a:1, trick:true},
 ];
 
 const $ = id => document.getElementById(id);
