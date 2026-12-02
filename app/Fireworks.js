@@ -1,7 +1,15 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-const COLORS = ["#ff3b3b", "#ffb300", "#4caf2a", "#2ea8ff", "#c04cff", "#ff5fa2", "#ffffff"];
+const COLORS = [
+  "#ff3b3b",
+  "#ffb300",
+  "#4caf2a",
+  "#2ea8ff",
+  "#c04cff",
+  "#ff5fa2",
+  "#ffffff",
+];
 
 export default function Fireworks() {
   const ref = useRef(null);
@@ -37,7 +45,14 @@ export default function Fireworks() {
       for (let i = 0; i < n; i++) {
         const a = (Math.PI * 2 * i) / n;
         const s = 1.5 + Math.random() * 3.5;
-        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, color });
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(a) * s,
+          vy: Math.sin(a) * s,
+          life: 1,
+          color,
+        });
       }
     };
 
