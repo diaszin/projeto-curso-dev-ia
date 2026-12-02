@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap");
+  :root{--brown:#a33000;--gold:#9a6500;--purple:#9a6a9f;--ink:#000}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#fff;color:var(--ink);
+    font-family:"Comic Sans MS","Comic Sans","Comic Neue",cursive;display:flex;justify-content:center;padding:16px}
+  main{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;position:relative}
+  h1{text-align:center;margin:10px 0 0;font-size:3rem;font-weight:400;line-height:1}
+  .center{text-align:center}
+  .hidden{display:none}
+  .badge{position:absolute;top:0;left:0;width:64px;height:64px;border-radius:50%;background:var(--purple);
+    border:6px solid var(--brown);display:flex;align-items:center;justify-content:center;font-size:1.9rem}
+  .meta{text-align:right;font-size:1.1rem;min-height:26px}
+  .bar{height:10px;border:3px solid var(--ink);border-radius:8px;overflow:hidden}
+  .bar>div{height:100%;background:var(--gold);width:0;transition:width .3s}
+  .cat{font-size:1.3rem;text-align:center;margin:18px 0 0}
+  .q{font-size:1.9rem;line-height:1.2;text-align:center;margin:6px 4px 14px}
+  #opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  button{font-family:inherit;color:var(--ink);font-size:1.5rem;line-height:1.1;cursor:pointer;
+    background:var(--gold);border:8px solid var(--brown);border-radius:8px;padding:10px 6px;min-height:84px;
+    display:flex;align-items:center;justify-content:center;text-align:center;width:100%}
+  button:active{transform:scale(.97)}
+  button.ok{background:#4caf2a;border-color:#2c6e12}
+  button.bad{background:#d62d2d;border-color:#7d0f0f}
+  button.main{width:auto;margin:10px auto 0;padding:10px 34px;min-height:0;font-size:1.8rem}
+  p{font-size:1.4rem;margin:8px 0}
+  p.small{font-size:1.1rem}
+  .brain{width:200px;margin:6px auto}
+  .msg{font-size:2.6rem;line-height:1.1;margin:10px 0}
