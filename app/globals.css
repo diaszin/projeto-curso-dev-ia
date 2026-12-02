@@ -1,8 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap");
   :root{--brown:#a33000;--gold:#9a6500;--purple:#9a6a9f;--ink:#000}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;background:#fff;color:var(--ink);
-    font-family:"Comic Sans MS","Comic Sans","Comic Neue",cursive;display:flex;justify-content:center;padding:16px}
+    font-family:"Comic Sans MS","Comic Sans",var(--font-comic),cursive;display:flex;justify-content:center;padding:16px}
   main{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;position:relative}
   h1{text-align:center;margin:10px 0 0;font-size:3rem;font-weight:400;line-height:1}
   .center{text-align:center}

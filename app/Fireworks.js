@@ -7,6 +7,7 @@ export default function Fireworks() {
   const ref = useRef(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
     let w, h, raf;
@@ -41,7 +42,8 @@ export default function Fireworks() {
     };
 
     // Salva inicial de fogos
-    for (let i = 0; i < 5; i++) setTimeout(launch, i * 250);
+    const timers = [];
+    for (let i = 0; i < 5; i++) timers.push(setTimeout(launch, i * 250));
 
     const loop = (t) => {
       ctx.globalCompositeOperation = "destination-out";
@@ -74,18 +76,25 @@ export default function Fireworks() {
         if (p.life <= 0) return false;
         ctx.globalAlpha = p.life;
         ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
         return true;
       });
 
+      ctx.globalAlpha = 1;
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
 
+    // Pausa a animação quando a aba não está visível
+    const onVisibility = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) raf = requestAnimationFrame(loop);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
+      timers.forEach(clearTimeout);
+      document.removeEventListener("visibilitychange", onVisibility);
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };

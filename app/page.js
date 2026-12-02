@@ -1,4 +1,4 @@
-import Fireworks from "./Fireworks";
+import Fireworks from "./LazyFireworks";
 
 const WEB = [
   ["Gênio Quiz 1", "https://www.genioquiz.com.br/genio-quiz-1/"],
