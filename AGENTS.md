@@ -31,3 +31,12 @@
 - **Prettier** (`.prettierrc.json`, opções padrão): o `.prettierignore` ignora build, dependências, lockfiles, `.agents` e `.claude`.
 - `eslint-config-prettier` desativa no ESLint as regras de formatação que conflitam com o Prettier.
 - Depois de alterar código, rode `npm run format` e `npm run lint`.
+
+## Hook de pre-commit
+
+- **Husky** (`.husky/pre-commit`) roda `npx lint-staged` antes de cada commit. O script `prepare` (`husky`) instala os hooks ao rodar `npm install`.
+- **lint-staged** (chave `lint-staged` no `package.json`) roda só nos arquivos em stage:
+  - `*.{js,jsx,mjs,cjs}`: `eslint --fix --max-warnings=0 --no-warn-ignored` e depois `prettier --write`, em sequência.
+  - Demais arquivos: `prettier --ignore-unknown --write`.
+- As globs não se sobrepõem, para evitar que ESLint e Prettier editem o mesmo arquivo ao mesmo tempo.
+- Se o ESLint encontrar erro ou aviso, o commit é bloqueado.
