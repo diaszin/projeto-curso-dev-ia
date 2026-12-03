@@ -40,3 +40,7 @@
   - Demais arquivos: `prettier --ignore-unknown --write`.
 - As globs não se sobrepõem, para evitar que ESLint e Prettier editem o mesmo arquivo ao mesmo tempo.
 - Se o ESLint encontrar erro ou aviso, o commit é bloqueado.
+
+## CI
+
+- **GitHub Actions** (`.github/workflows/lint.yml`) roda em todo pull request: `npm ci`, depois `npm run lint -- --max-warnings=0` e `npm run format:check`.
