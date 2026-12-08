@@ -24,6 +24,14 @@
 - `npm run lint`: roda o ESLint
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação sem alterar arquivos
+- `npm test`: faz o build de produção (`next build`) e roda os testes do Vitest
+
+## Testes
+
+- **Vitest** (`vitest.config.mjs`): os testes ficam em `tests/**/*.test.js`.
+- O `globalSetup` (`tests/setup/server.js`) sobe o build de produção com `next start` na porta 3100 (ou `TEST_PORT`) e, ao fim dos testes, o desliga (SIGTERM, com SIGKILL após 5 s se não sair) e espera o processo terminar; os testes pegam a URL com `inject("baseUrl")`.
+- `tests/home.test.js` verifica que a home retorna 200 e mostra "Em construção".
+- `tests/not-found.test.js` verifica que um endereço inexistente retorna 404.
 
 ## Lint e formatação
 
@@ -43,4 +51,6 @@
 
 ## CI
 
-- **GitHub Actions** (`.github/workflows/lint.yml`) roda em todo pull request: `npm ci`, depois `npm run lint -- --max-warnings=0` e `npm run format:check`.
+- **GitHub Actions** (`.github/workflows/lint.yml`) roda em todo pull request dois jobs em paralelo, ambos depois de `npm ci`:
+  - `lint`: `npm run lint -- --max-warnings=0` e `npm run format:check`.
+  - `test`: `npm test` (build de produção + Vitest).
