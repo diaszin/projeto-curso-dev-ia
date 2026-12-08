@@ -109,7 +109,7 @@ export default function Home() {
       <div className="construction" aria-hidden="true">
         🚧
       </div>
-      <h1>Em construção</h1>
+      <h1>Página quebrada</h1>
       <p className="msg">Os mais customizado gênio quiz de todos os tempos</p>
       <h2>Gênio Quiz de André Birnfeld</h2>
       <Links items={WEB} />
