@@ -24,7 +24,15 @@
 - `npm run lint`: roda o ESLint
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação sem alterar arquivos
+- `npm run services:up`: sobe o Postgres local no Docker e espera ficar saudável
+- `npm run services:stop`: para o container do Postgres
+- `npm run services:down`: remove o container (o volume com os dados é mantido)
 - `npm test`: faz o build de produção (`next build`) e roda os testes do Vitest
+
+## Banco de dados
+
+- **PostgreSQL 19.0** (`postgres:19.0-alpine`) via Docker Compose (`compose.yaml`), na porta 5432, com os dados no volume `postgres-data`.
+- Credenciais de desenvolvimento em `.env.development` (ignorado pelo git); o modelo versionado é o `.env.example`. Para configurar, copie o `.env.example` para `.env.development`.
 
 ## Testes
 
