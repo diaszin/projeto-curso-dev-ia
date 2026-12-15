@@ -15,6 +15,7 @@
 - `app/page.js`: toda a lógica e as perguntas (componente cliente, `"use client"`).
 - `app/layout.js`: layout raiz.
 - `app/globals.css`: estilos globais.
+- `app/api/v1/status/route.js`: rota `GET /api/v1/status`, que retorna `{ updated_at }` com a data e hora atual em ISO 8601.
 
 ## Comandos
 
@@ -40,6 +41,7 @@
 - O `globalSetup` (`tests/setup/server.js`) sobe o build de produção com `next start` na porta 3100 (ou `TEST_PORT`) e, ao fim dos testes, o desliga (SIGTERM, com SIGKILL após 5 s se não sair) e espera o processo terminar; os testes pegam a URL com `inject("baseUrl")`.
 - `tests/home.test.js` verifica que a home retorna 200 e mostra "Em construção".
 - `tests/not-found.test.js` verifica que um endereço inexistente retorna 404.
+- `tests/status.test.js` verifica que `/api/v1/status` retorna 200 e um `updated_at` em ISO 8601 próximo da hora atual.
 
 ## Lint e formatação
 
