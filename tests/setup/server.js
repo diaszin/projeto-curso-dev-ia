@@ -10,6 +10,10 @@ let server;
 
 // Sobe o build de produção (gerado por `next build`) antes dos testes.
 export async function setup({ provide }) {
+  // `next start` só lê .env.production; as credenciais do Postgres local
+  // ficam no .env.development, então carregamos e repassamos ao servidor.
+  process.loadEnvFile(".env.development");
+
   server = spawn(process.execPath, [NEXT_BIN, "start", "-p", String(PORT)], {
     stdio: ["ignore", "pipe", "pipe"],
   });
