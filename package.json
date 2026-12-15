@@ -14,7 +14,7 @@
     "test": "next build && vitest run",
     "services:up": "docker compose up -d --wait",
     "services:stop": "docker compose stop",
-    "services:down": "docker compose down"
+    "services:down": "docker compose down -v"
   },
   "repository": {
     "type": "git",
