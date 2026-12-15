@@ -44,6 +44,7 @@
 - O `globalSetup` (`tests/setup/server.js`) carrega o `.env.development` (o `next start` não lê esse arquivo) e sobe o build de produção com `next start` na porta 3100 (ou `TEST_PORT`) e, ao fim dos testes, o desliga (SIGTERM, com SIGKILL após 5 s se não sair) e espera o processo terminar; os testes pegam a URL com `inject("baseUrl")`.
 - `tests/home.test.js` verifica que a home retorna 200 e mostra "Em construção".
 - `tests/not-found.test.js` verifica que um endereço inexistente retorna 404.
+- `tests/routes-coverage.test.js` garante a regra acima: procura as rotas em `app/` (arquivos `page.*` e `route.*`, sem contar pastas `_privadas` e `@slots`, e tirando os `(grupos)` do caminho) e falha se nenhum teste fizer `fetch` em `${inject("baseUrl")}<rota>`. Segmentos dinâmicos (`[id]`) aceitam qualquer valor no teste.
 - `tests/status.test.js` verifica que `/api/v1/status` retorna 200, um `updated_at` em ISO 8601 próximo da hora atual e os dados do banco (versão 19.0, 100 conexões no máximo e 1 aberta).
 
 ## Lint e formatação
