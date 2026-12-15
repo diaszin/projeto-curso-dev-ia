@@ -51,6 +51,7 @@
 
 - **ESLint** (flat config em `eslint.config.mjs`): usa `eslint-config-next/core-web-vitals`, conforme a documentação oficial do Next.js.
 - **Prettier** (`.prettierrc.json`, opções padrão): o `.prettierignore` ignora build, dependências, lockfiles, `.agents` e `.claude`.
+- **@vitest/eslint-plugin**: aplica as regras recomendadas do Vitest (`vitest.configs.recommended`) em `tests/**/*.js`. A regra `vitest/valid-expect` aceita até 2 argumentos, para permitir a mensagem de erro no `expect(valor, mensagem)`.
 - `eslint-config-prettier` desativa no ESLint as regras de formatação que conflitam com o Prettier.
 - Depois de alterar código, rode `npm run format` e `npm run lint`.
 
