@@ -15,7 +15,8 @@
 - `app/page.js`: toda a lógica e as perguntas (componente cliente, `"use client"`).
 - `app/layout.js`: layout raiz.
 - `app/globals.css`: estilos globais.
-- `app/api/v1/status/route.js`: rota `GET /api/v1/status`, que retorna `{ updated_at }` com a data e hora atual em ISO 8601.
+- `app/api/v1/status/route.js`: rota `GET /api/v1/status`, que retorna `updated_at` (data e hora atual em ISO 8601) e, em `dependencies.database`, a `version` do Postgres, o `max_connections` e as `opened_connections` no banco do projeto.
+- `lib/database.js`: função `query(text, values)`, que abre uma conexão com o Postgres (driver `pg`, credenciais nas variáveis `POSTGRES_*`), roda a query e fecha a conexão.
 
 ## Comandos
 
@@ -38,10 +39,11 @@
 ## Testes
 
 - **Vitest** (`vitest.config.mjs`): os testes ficam em `tests/**/*.test.js`.
-- O `globalSetup` (`tests/setup/server.js`) sobe o build de produção com `next start` na porta 3100 (ou `TEST_PORT`) e, ao fim dos testes, o desliga (SIGTERM, com SIGKILL após 5 s se não sair) e espera o processo terminar; os testes pegam a URL com `inject("baseUrl")`.
+- Os testes precisam do Postgres rodando (`npm run services:up`).
+- O `globalSetup` (`tests/setup/server.js`) carrega o `.env.development` (o `next start` não lê esse arquivo) e sobe o build de produção com `next start` na porta 3100 (ou `TEST_PORT`) e, ao fim dos testes, o desliga (SIGTERM, com SIGKILL após 5 s se não sair) e espera o processo terminar; os testes pegam a URL com `inject("baseUrl")`.
 - `tests/home.test.js` verifica que a home retorna 200 e mostra "Em construção".
 - `tests/not-found.test.js` verifica que um endereço inexistente retorna 404.
-- `tests/status.test.js` verifica que `/api/v1/status` retorna 200 e um `updated_at` em ISO 8601 próximo da hora atual.
+- `tests/status.test.js` verifica que `/api/v1/status` retorna 200, um `updated_at` em ISO 8601 próximo da hora atual e os dados do banco (versão 19.0, 100 conexões no máximo e 1 aberta).
 
 ## Lint e formatação
 
@@ -63,4 +65,4 @@
 
 - **GitHub Actions** (`.github/workflows/lint.yml`) roda em todo pull request dois jobs em paralelo, ambos depois de `npm ci`:
   - `lint`: `npm run lint -- --max-warnings=0` e `npm run format:check`.
-  - `test`: `npm test` (build de produção + Vitest).
+  - `test`: copia o `.env.example` para `.env.development`, sobe o Postgres com `npm run services:up` e roda `npm test` (build de produção + Vitest).
