@@ -39,6 +39,7 @@
 ## Testes
 
 - **Vitest** (`vitest.config.mjs`): os testes ficam em `tests/**/*.test.js`.
+- **Regra:** toda rota (página ou API) precisa de um teste E2E em `tests/` que faça a requisição HTTP ao servidor de verdade (`inject("baseUrl")`) e, se a rota usa o banco, que use o Postgres de verdade. Nada de mocks de servidor ou de banco. Ao criar ou alterar uma rota, crie ou atualize o teste dela no mesmo commit.
 - Os testes precisam do Postgres rodando (`npm run services:up`).
 - O `globalSetup` (`tests/setup/server.js`) carrega o `.env.development` (o `next start` não lê esse arquivo) e sobe o build de produção com `next start` na porta 3100 (ou `TEST_PORT`) e, ao fim dos testes, o desliga (SIGTERM, com SIGKILL após 5 s se não sair) e espera o processo terminar; os testes pegam a URL com `inject("baseUrl")`.
 - `tests/home.test.js` verifica que a home retorna 200 e mostra "Em construção".
