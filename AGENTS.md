@@ -16,7 +16,7 @@
 - `app/layout.js`: layout raiz.
 - `app/globals.css`: estilos globais.
 - `app/api/v1/status/route.js`: rota `GET /api/v1/status`, que retorna `updated_at` (data e hora atual em ISO 8601) e, em `dependencies.database`, a `version` do Postgres, o `max_connections` e as `opened_connections` no banco do projeto.
-- `lib/database.js`: função `query(text, values)`, que abre uma conexão com o Postgres (driver `pg`, credenciais nas variáveis `POSTGRES_*`), roda a query e fecha a conexão.
+- `lib/database.js`: função `query(text, values)`, que abre uma conexão com o Postgres (driver `pg`, conexão pela `DATABASE_URL`; usa SSL quando o host não é local, validando com a CA em `POSTGRES_CA` se ela existir), roda a query e fecha a conexão.
 
 ## Comandos
 
@@ -34,6 +34,7 @@
 ## Banco de dados
 
 - **PostgreSQL 19.0** (`postgres:19.0-alpine`) via Docker Compose (`compose.yaml`), na porta 5432, com os dados no volume `postgres-data`.
+- A aplicação conecta pela `DATABASE_URL`; as variáveis `POSTGRES_*` servem só para o container do Docker criar o usuário e o banco.
 - Credenciais de desenvolvimento em `.env.development` (ignorado pelo git); o modelo versionado é o `.env.example`. Para configurar, copie o `.env.example` para `.env.development`.
 
 ## Testes
